@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>desafio-tecnico</name>
+    </assembly>
+    <members>
+        <member name="M:desafio_tecnico.api.controllers.AgendamentosController.PostAsync(desafio_tecnico.domain.model.DTOs.AgendamentosDTO.Request.PostAgendamentoRequestDTO)">
+             <summary>
+             Cria um agendamento.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 POST /agendamentos
+                 {
+                    "nome": "Item1"
+                 }
+            
+             </remarks>
+             <param name="value">Objeto a ser criado</param>
+             <returns>Um novo item criado</returns>
+             <response code="201">Retorna o novo agendamento criado</response>
+             <response code="400">Agendamento Invalidos</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.AgendamentosController.GetAllAsync">
+             <summary>
+             Retorna todos os agendamentos.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 GET /agendamentos
+            
+             </remarks>
+             <returns>Uma lista de agendamentos</returns>
+             <response code="200">Retorna a lista de agendamentos</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.AgendamentosController.PatchAsync(System.Int64,desafio_tecnico.domain.model.ENUM.StatusAgendamento)">
+             <summary>
+             Atualiza completamente um agendamento.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 PUT /agendamentos/1/status
+                 {
+                    Seleciona um status:
+                         AGENDADO
+                         CONCLUIDO
+                         CANCELADO
+                 }
+            
+             </remarks>
+             <param name="id">ID do agendamento a ser atualizado</param>
+             <param name="value">Objeto com os novos dados</param>
+             <returns>Agendamento Atualizado</returns>
+             <response code="200">Agendamento Atualizado</response>
+             <response code="400">Se os agendamentos forem inválidos</response>
+             <response code="404">Se o agendamentos não for encontrado</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.ClientesController.PostAsync(desafio_tecnico.domain.model.DTOs.ClientesDTO.Request.PostClienteRequestDTO)">
+             <summary>
+             Cria um cliente.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 POST /clientes
+                 {
+                    "nome": "nomeDoCliente",
+                 }
+            
+             </remarks>
+             <param name="value">Cliente a ser criado</param>
+             <returns>Um novo Cliente criado</returns>
+             <response code="201">Retorna ok</response>
+             <response code="400">Se os dados forem inválidos</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.ClientesController.GetAllAsync">
+             <summary>
+             Retorna todos os Clientes.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 GET /clientes
+            
+             </remarks>
+             <returns>Uma lista de clientes</returns>
+             <response code="200">Retorna a lista de clientes</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.ClientesController.GetByIdAsync(System.Int64)">
+             <summary>
+             Retorna um cliente.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 GET /clientes/1
+            
+             </remarks>
+             <param name="id">ID do cliente</param>
+             <returns>O cliente correspondente</returns>
+             <response code="200">Retorna o cliente solicitado</response>
+             <response code="404">Se o cliente não for encontrado</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.ClientesController.PutAsync(System.Int64,desafio_tecnico.domain.model.DTOs.ClientesDTO.Request.PutClienteRequestDTO)">
+             <summary>
+             Atualiza completamente um cliente.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 PUT /clientes/1
+                 {
+                    "nome": "cliente atualizado"
+                 }
+            
+             </remarks>
+             <param name="id">ID do cliente a ser atualizado</param>
+             <param name="value">Cliente com os novos dados</param>
+             <returns>cliente atualizado</returns>
+             <response code="200">Retorno 200</response>
+             <response code="400">Se os dados forem inválidos</response>
+             <response code="404">Se o item não for encontrado</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.ClientesController.DeleteAsync(System.Int64)">
+             <summary>
+             Remove um cliente.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 DELETE /clientes/1
+            
+             </remarks>
+             <param name="id">ID do cliente a ser removido</param>
+             <response code="204">cliente removido com sucesso</response>
+             <response code="404">Se o cliente não for encontrado</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.PetsController.PostAsync(System.Int64,desafio_tecnico.domain.model.DTOs.PetsDTO.Request.PostPetsRequestDTO)">
+             <summary>
+             Adiciona um pet ao cliente.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 POST 1/pets
+                 {
+                    "nome": "nomePet",
+                 }
+            
+             </remarks>
+             <param name="value">Pet a ser vinculado</param>
+             <returns>Um novo pet vinculado</returns>
+             <response code="201">Pet Vinculado</response>
+             <response code="400">Se os dados forem inválidos</response>
+        </member>
+        <member name="M:desafio_tecnico.api.controllers.PetsController.GetAllAsync(System.Int64)">
+             <summary>
+             Retorna todos os itens da To-do list.
+             </summary>
+             <remarks>
+             Exemplo:
+            
+                 GET 1/pets
+            
+             </remarks>
+             <returns>Uma lista de pets do cliente</returns>
+             <response code="200">Retorna a lista de pets</response>
+        </member>
+    </members>
+</doc>

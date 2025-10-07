@@ -1,0 +1,28 @@
+services:
+  api:
+    container_name: api
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: sh -c "dotnet ef database update && dotnet desafio-tecnico.dll"
+    ports:
+      - "9999:9999"
+    depends_on:
+      - postgresql
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=postgresql;Port=5432;Database=DesafioTecnico;Username=admin;Password=admin;
+
+  postgresql:
+    container_name: db
+    image: postgres
+    environment:
+      POSTGRES_DB: DesafioTecnico
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
